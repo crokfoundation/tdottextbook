@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>사이트 생성 완료 - MakeWEB αi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1 class="site-title">MakeWEB αi</h1>
+        <button id="publish-button" class="button-primary">사이트 공개</button>
+    </header>
+
+    <main class="main-container-created">
+        <div class="preview-container">
+            <iframe id="preview-frame" title="Generated Website Preview"></iframe>
+        </div>
+        <div class="modification-container">
+            <form id="modification-form" class="prompt-form">
+                <textarea id="modification-input" placeholder="사이트를 어떻게 수정하고 싶으신가요?"></textarea>
+                <button type="submit" class="submit-button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2.01 21L23 12L2.01 3L2 10L17 12L2 14L2.01 21Z" fill="currentColor"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- 사이트 공개 팝업 -->
+    <div id="publish-popup" class="popup-overlay" style="display: none;">
+        <div class="popup-content">
+            <button class="close-popup-btn">&times;</button>
+            <h3>공개 형식을 선택하세요.</h3>
+            <div class="publish-options">
+                <button id="netlify-publish-btn" class="button-secondary">Netlify에서</button>
+                <button id="download-html-btn" class="button-secondary">html코드 다운로드</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DB 등록중 팝업 -->
+    <div id="db-loading-popup" class="popup-overlay" style="display: none;">
+        <div class="popup-content">
+            <div class="loader"></div>
+            <p>DB등록중...</p>
+        </div>
+    </div>
+
+    <!-- 공개 링크 팝업 -->
+    <div id="publish-link-popup" class="popup-overlay" style="display: none;">
+        <div class="popup-content">
+            <button class="close-popup-btn">&times;</button>
+            <h3>사이트가 성공적으로 공개되었습니다!</h3>
+            <p>아래 링크를 통해 접속할 수 있습니다:</p>
+            <a id="published-site-link" href="#" target="_blank" class="button-primary"></a>
+            <p class="small-text">* 이 링크는 예시이며, 실제 호스팅 환경에 따라 변경될 수 있습니다.</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="script.js"></script>
+</body>
+</html>
